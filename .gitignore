@@ -1,0 +1,18 @@
+# Only reviewed release files belong in this repository.
+/*
+!/.gitignore
+!/README.md
+!/x3S/
+!/x5S/
+
+# Local development only.
+/common/
+
+/x3S/*
+!/x3S/README.md
+!/x3S/apply.py
+!/x3S/X3-S_v1.25_P32.bsdiff
+!/x3S/X3-S_v1.25_restore.bsdiff
+
+/x5S/*
+!/x5S/README.md
