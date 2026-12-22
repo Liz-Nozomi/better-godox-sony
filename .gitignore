@@ -18,3 +18,6 @@
 
 /x5S/*
 !/x5S/README.md
+!/x5S/CHANGELOG.md
+!/x5S/apply.py
+!/x5S/X5-S_iT32_V1.18_P5.bsdiff
