@@ -9,7 +9,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STOCK_SHA256 = '3cd40ef3f91369d3147c538cf6745f9308d82e14ad94c9bad9c8f129e0753e4d'
 OUTPUT_SIZE = 1_030_144
-OUTPUT_CRC = {'P32': 0x45148D35, 'P39': 0x5C9086DB, 'restore': 0x9D8A1213}
+VERSION = 'P46'
+OUTPUT_CRC = {VERSION: 0x172166D6, 'restore': 0x9D8A1213}
 
 
 def unpack(data, size):
@@ -42,11 +43,11 @@ def apply(stock, patch, version):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='为 X3-S 生成 P39、P32 或原厂恢复文件，不连接设备。')
+    parser = argparse.ArgumentParser(description=f'为 X3-S 生成 {VERSION} 或原厂恢复文件，不连接设备。')
     parser.add_argument('stock', type=Path, help='原厂 X3_S_v1.25_app.bin 路径')
     target = parser.add_mutually_exclusive_group()
-    target.add_argument('--version', choices=('P39', 'P32'), default='P32',
-                        help='指定补丁版本。推荐 P39；省略时沿用旧版命令的 P32。')
+    target.add_argument('--version', choices=(VERSION,), default=VERSION,
+                        help=f'指定补丁版本，默认 {VERSION}。')
     target.add_argument('--restore', action='store_true', help='从同一原厂底包生成恢复文件')
     parser.add_argument('--out', type=Path, default=HERE/'out', help='输出目录，默认 x3S/out')
     args = parser.parse_args()
